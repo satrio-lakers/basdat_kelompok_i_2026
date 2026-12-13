@@ -1,19 +1,22 @@
-// Warna, format angka, dan kalimat ringkasan peta (tanpa Three.js, bisa diuji sendiri).
+// Warna, format angka, dan skala peta (tanpa DOM, bisa diuji sendiri).
+// Skala indeks: hijau (baik) ke tembaga (jauh kurang), dicek dengan validator palet skill dataviz.
 export const KATEGORI = {
-    sangat: ['#325c1c', 'Sangat terjangkau (75–100)'],
-    cukup: ['#6f9a4b', 'Cukup (50–74)'],
-    kurang: ['#ffc933', 'Kurang (25–49)'],
-    sangat_kurang: ['#e8892b', 'Sangat kurang (1–24)'],
-    belum: ['#d7d3c4', 'Belum tersentuh'],
-    tanpa_panti: ['#d7d3c4', 'Belum ada panti mitra'],
+    sangat: ['#325c1c', 'Baik (75–100)'],
+    cukup: ['#7aa64f', 'Cukup (50–74)'],
+    kurang: ['#e8c873', 'Kurang (25–49)'],
+    sangat_kurang: ['#a5662e', 'Jauh kurang (1–24)'],
+    belum: ['#e4dfcf', 'Belum dapat'],
+    tanpa_panti: ['#efece3', 'Belum ada panti mitra'],
 };
+// Skala nasional, satu hue dari muda ke tua: [batas rasio terhadap provinsi terbesar, warna, label].
 export const SKALA_NASIONAL = [
     [0.6, '#325c1c', 'Terbanyak'],
-    [0.3, '#6f9a4b', 'Banyak'],
-    [0.1, '#a9c48e', 'Sedang'],
-    [0, '#dcead0', 'Sedikit'],
+    [0.3, '#5f8a3c', 'Banyak'],
+    [0.1, '#a3c283', 'Sedang'],
+    [0, '#dbe8cc', 'Sedikit'],
 ];
-export const KOSONG = '#d7d3c4';
+export const KOSONG = '#ebe7dc';
+export const MENERIMA = '#5f8a3c';
 
 export const angka = (n, desimal = 0) => new Intl.NumberFormat('id-ID', { maximumFractionDigits: desimal }).format(n || 0);
 export function rupiah(n) {

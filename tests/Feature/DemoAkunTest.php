@@ -50,6 +50,34 @@ class DemoAkunTest extends TestCase
 
         $this->assertSame(3, DB::table('user')->where('role', 'panitia')->count());
         $this->assertSame(60, DB::table('user')->where('role', 'pemberi')->count());
-        $this->assertSame(38 + 8, DB::table('yayasan')->count());
+        $this->assertSame(38 + 8 + count(DaftarAkunDemo::pantiPelengkap(0.05)), DB::table('yayasan')->count());
+    }
+
+    public function test_orphanage_names_are_unique_without_numbers_and_old_names_get_renamed(): void
+    {
+        $nama = array_column([...DaftarAkunDemo::pantiTambahan(), ...DaftarAkunDemo::pantiPelengkap()], 'nama');
+        $this->assertSame(count($nama), count(array_unique($nama)));
+        $this->assertSame([], preg_grep('/\d/', $nama));
+
+        config(['demo.skala' => 0.05]);
+        $this->seedProvinsi();
+        $this->seed(DemoAkunSeeder::class);
+        DB::table('yayasan')->where('email', 'panti.0039@demo.test')->update(['nama' => 'Panti Asuhan Amanah Lama 39']);
+        $this->seed(DemoAkunSeeder::class);
+
+        $this->assertSame(DaftarAkunDemo::pantiTambahan(0.05)[0]['nama'], DB::table('yayasan')->where('email', 'panti.0039@demo.test')->value('nama'));
+    }
+
+    public function test_most_regencies_with_orphanages_have_five_or_six(): void
+    {
+        $per = collect(require database_path('data/provinsi.php'))->map(fn ($d) => $d['provinsi'].'|'.$d['ibu_kota'])
+            ->concat(collect([...DaftarAkunDemo::pantiTambahan(), ...DaftarAkunDemo::pantiPelengkap()])->map(fn ($p) => $p['provinsi'].'|'.$p['kota']))
+            ->countBy();
+
+        $limaEnam = $per->filter(fn ($n) => $n >= 5 && $n <= 6)->count();
+        $kecil = $per->filter(fn ($n) => $n <= 2)->count();
+        $this->assertGreaterThan($per->count() * 0.7, $limaEnam);
+        $this->assertGreaterThan(0, $kecil);
+        $this->assertLessThan($per->count() * 0.3, $kecil);
     }
 }

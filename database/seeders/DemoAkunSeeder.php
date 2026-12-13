@@ -8,7 +8,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 /**
- * Akun DEMO: 3 panitia, 1.200 muzakki, dan 200 panti (38 dari DemoPantiSeeder + 162). Aman diulang.
+ * Akun DEMO: 3 panitia, 1.200 muzakki, dan sekitar 700 panti (38 dari DemoPantiSeeder + 162 + pelengkap
+ * agar kebanyakan kab/kota berisi 5–6 panti). Aman diulang: akun yang sudah ada dilewati.
  * php artisan db:seed --class=DemoAkunSeeder
  */
 class DemoAkunSeeder extends Seeder
@@ -52,8 +53,11 @@ class DemoAkunSeeder extends Seeder
 
             $wilayah = DB::table('wilayah_layanan')->pluck('id', 'provinsi');
             $bank = DB::table('bank')->where('kode', 'BSI')->first();
-            foreach (DaftarAkunDemo::pantiTambahan($skala) as $p) {
+            foreach ([...DaftarAkunDemo::pantiTambahan($skala), ...DaftarAkunDemo::pantiPelengkap($skala)] as $p) {
                 if (isset($ada[$p['email']])) {
+                    // Panti demo lama: samakan namanya dengan daftar terbaru (tanpa nomor).
+                    DB::table('yayasan')->where('email', $p['email'])->where('nama', '!=', $p['nama'])
+                        ->update(['nama' => $p['nama'], 'atas_nama_rek' => $p['nama'], 'updated_at' => $now]);
                     continue;
                 }
                 $pj = DB::table('user')->insertGetId($akun(['nama' => $p['pj'], 'email' => $p['email'], 'provinsi' => $p['provinsi'], 'kota' => $p['kota']], 'pj'));

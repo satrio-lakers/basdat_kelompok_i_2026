@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Schema OLAP Mondrian untuk data warehouse Portal Zakat (database zakat_dw).
+  Dibuka di Pentaho Schema Workbench, dihubungkan ke MySQL database zakat_dw.
+
+  Isi:
+  - 5 shared dimension (dipakai bersama oleh beberapa cube): Waktu, Periode Ramadan,
+    Lokasi, Jenis Zakat, Yayasan.
+  - 4 cube, satu per tabel fakta (lihat ERD zakat_dw):
+      DW 1  Penyaluran     -> fakta_penyaluran
+      DW 2A Aliran Zakat   -> fakta_aliran_zakat
+      DW 2B Pemerataan     -> fakta_pemerataan
+      DW 3  Pembayaran     -> fakta_pembayaran
+  Fitrah (kg beras) dan maal (rupiah) tidak pernah dijumlahkan: measure uang dan beras dipisah.
+-->
+<Schema name="Portal Zakat DW">
+
+  <!-- ===================================================== SHARED DIMENSION -->
+
+  <!-- Waktu: tahun -> kuartal -> bulan -> tanggal (dim_waktu, satu baris per tanggal, WIB) -->
+  <Dimension type="TimeDimension" name="Waktu">
+    <Hierarchy hasAll="true" allMemberName="Semua Waktu" primaryKey="waktu_key">
+      <Table name="dim_waktu"/>
+      <Level name="Tahun" column="tahun" type="Numeric" uniqueMembers="true" levelType="TimeYears"/>
+      <Level name="Kuartal" column="kuartal" type="Numeric" uniqueMembers="false" levelType="TimeQuarters">
+        <NameExpression>
+          <SQL dialect="generic">CONCAT('Q', kuartal)</SQL>
+        </NameExpression>
+      </Level>
+      <Level name="Bulan" column="bulan" nameColumn="nama_bulan" ordinalColumn="bulan" type="Numeric" uniqueMembers="false" levelType="TimeMonths"/>
+      <Level name="Tanggal" column="tanggal" type="String" uniqueMembers="true" levelType="TimeDays"/>
+    </Hierarchy>
+  </Dimension>
+
+  <!-- Periode Ramadan: dim_waktu yang sama, dilihat dari atribut is_ramadan -->
+  <Dimension name="Periode Ramadan">
+    <Hierarchy hasAll="true" allMemberName="Semua Periode" primaryKey="waktu_key">
+      <Table name="dim_waktu"/>
+      <Level name="Periode" column="is_ramadan" type="Numeric" uniqueMembers="true">
+        <NameExpression>
+          <SQL dialect="generic">CASE WHEN is_ramadan = 1 THEN 'Ramadan' ELSE 'Di luar Ramadan' END</SQL>
+        </NameExpression>
+      </Level>
+    </Hierarchy>
+  </Dimension>
+
+  <!-- Lokasi: kelompok pulau -> provinsi -> kab/kota (513 kab/kota, termasuk yang belum berpanti) -->
+  <Dimension name="Lokasi">
+    <Hierarchy hasAll="true" allMemberName="Indonesia" primaryKey="lokasi_key">
+      <Table name="dim_lokasi"/>
+      <Level name="Pulau" column="kelompok_wilayah" type="String" uniqueMembers="true"/>
+      <Level name="Provinsi" column="provinsi" type="String" uniqueMembers="true"/>
+      <Level name="Kab Kota" column="kab_kota" type="String" uniqueMembers="false"/>
+    </Hierarchy>
+  </Dimension>
+
+  <!-- Jenis zakat: fitrah (kg beras) dan maal (rupiah) -->
+  <Dimension name="Jenis Zakat">
+    <Hierarchy hasAll="true" allMemberName="Semua Jenis" primaryKey="jenis_zakat_key">
+      <Table name="dim_jenis_zakat"/>
+      <Level name="Jenis" column="kode" nameColumn="nama" type="String" uniqueMembers="true"/>
+    </Hierarchy>
+  </Dimension>
+
+  <!-- Yayasan (panti penerima): snowflake ke dim_lokasi (outrigger) -> pulau -> provinsi -> panti -->
+  <Dimension name="Yayasan">
+    <Hierarchy hasAll="true" allMemberName="Semua Panti" primaryKey="yayasan_key" primaryKeyTable="dim_yayasan">
+      <Join leftKey="lokasi_key" rightAlias="lokasi_yayasan" rightKey="lokasi_key">
+        <Table name="dim_yayasan"/>
+        <Table name="dim_lokasi" alias="lokasi_yayasan"/>
+      </Join>
+      <Level name="Pulau" table="lokasi_yayasan" column="kelompok_wilayah" type="String" uniqueMembers="true"/>
+      <Level name="Provinsi" table="lokasi_yayasan" column="provinsi" type="String" uniqueMembers="true"/>
+      <Level name="Panti" table="dim_yayasan" column="yayasan_id" nameColumn="nama" type="Numeric" uniqueMembers="true"/>
+    </Hierarchy>
+  </Dimension>
+
+  <!-- ===================================================== DW 1: PENYALURAN -->
+  <Cube name="Penyaluran" caption="DW 1 Penyaluran Zakat">
+    <Table name="fakta_penyaluran"/>
+    <DimensionUsage name="Waktu" source="Waktu" foreignKey="waktu_key"/>
+    <DimensionUsage name="Periode Ramadan" source="Periode Ramadan" foreignKey="waktu_key"/>
+    <DimensionUsage name="Lokasi Panti" source="Lokasi" foreignKey="lokasi_key"/>
+    <DimensionUsage name="Yayasan" source="Yayasan" foreignKey="yayasan_key"/>
+    <DimensionUsage name="Jenis Zakat" source="Jenis Zakat" foreignKey="jenis_zakat_key"/>
+    <!-- Dimensi degenerate: status penyaluran disimpan langsung di tabel fakta -->
+    <Dimension name="Status Penyaluran">
+      <Hierarchy hasAll="true" allMemberName="Semua Status">
+        <Level name="Status" column="status_penyaluran" type="String" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+
+    <Measure name="Nilai Zakat (Rp)" column="nilai_zakat_rp" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Beras (kg)" column="beras_kg" aggregator="sum" formatString="#,##0.00"/>
+    <Measure name="Jumlah Jiwa" column="jumlah_jiwa" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Jumlah Transaksi" column="transaksi_id" aggregator="count" formatString="#,##0"/>
+    <!-- is_tersalur bertipe boolean (tinyint); dijadikan angka supaya bisa dijumlahkan -->
+    <Measure name="Transaksi Tersalur" aggregator="sum" formatString="#,##0">
+      <MeasureExpression>
+        <SQL dialect="generic">is_tersalur + 0</SQL>
+      </MeasureExpression>
+    </Measure>
+    <Measure name="Rata-rata Lama Salur (hari)" column="lama_hari_salur" aggregator="avg" formatString="#,##0.0"/>
+    <CalculatedMember name="Persen Tersalur" dimension="Measures"
+        formula="IIf([Measures].[Jumlah Transaksi] = 0, NULL, [Measures].[Transaksi Tersalur] / [Measures].[Jumlah Transaksi])">
+      <CalculatedMemberProperty name="FORMAT_STRING" value="0.0%"/>
+    </CalculatedMember>
+  </Cube>
+
+  <!-- ===================================================== DW 2A: ALIRAN ZAKAT -->
+  <Cube name="Aliran Zakat" caption="DW 2A Aliran Zakat dan Muzakki">
+    <Table name="fakta_aliran_zakat"/>
+    <DimensionUsage name="Waktu" source="Waktu" foreignKey="waktu_key"/>
+    <!-- Role-playing: dim_lokasi dipakai dua kali, sebagai asal muzakki dan tujuan panti -->
+    <DimensionUsage name="Lokasi Muzakki" source="Lokasi" foreignKey="lokasi_muzakki_key"/>
+    <DimensionUsage name="Lokasi Panti" source="Lokasi" foreignKey="lokasi_panti_key"/>
+    <DimensionUsage name="Yayasan" source="Yayasan" foreignKey="yayasan_key"/>
+    <DimensionUsage name="Jenis Zakat" source="Jenis Zakat" foreignKey="jenis_zakat_key"/>
+    <Dimension name="Gender Muzakki" foreignKey="muzakki_key">
+      <Hierarchy hasAll="true" allMemberName="Semua Gender" primaryKey="muzakki_key">
+        <Table name="dim_muzakki"/>
+        <Level name="Gender" column="gender" type="String" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Kelompok Umur" foreignKey="muzakki_key">
+      <Hierarchy hasAll="true" allMemberName="Semua Umur" primaryKey="muzakki_key">
+        <Table name="dim_muzakki"/>
+        <Level name="Kelompok Umur" column="kelompok_umur" type="String" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Lintas Provinsi">
+      <Hierarchy hasAll="true" allMemberName="Semua Aliran">
+        <Level name="Aliran" column="is_lintas_provinsi" type="Numeric" uniqueMembers="true">
+          <NameExpression>
+            <SQL dialect="generic">CASE WHEN is_lintas_provinsi = 1 THEN 'Lintas provinsi' ELSE 'Satu provinsi' END</SQL>
+          </NameExpression>
+        </Level>
+      </Hierarchy>
+    </Dimension>
+
+    <Measure name="Nilai Zakat (Rp)" column="nilai_zakat_rp" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Beras (kg)" column="beras_kg" aggregator="sum" formatString="#,##0.00"/>
+    <Measure name="Jumlah Transaksi" column="transaksi_id" aggregator="count" formatString="#,##0"/>
+    <Measure name="Jumlah Muzakki" column="muzakki_key" aggregator="distinct-count" formatString="#,##0"/>
+  </Cube>
+
+  <!-- ===================================================== DW 2B: PEMERATAAN -->
+  <!-- Fakta periodik: kab/kota berpanti x bulan x jenis zakat. Mustahik layak sengaja tidak
+       dijadikan measure karena akan berlipat kalau dijumlahkan lintas bulan. -->
+  <Cube name="Pemerataan" caption="DW 2B Pemerataan Wilayah">
+    <Table name="fakta_pemerataan"/>
+    <DimensionUsage name="Waktu" source="Waktu" foreignKey="waktu_key"/>
+    <DimensionUsage name="Lokasi" source="Lokasi" foreignKey="lokasi_key"/>
+    <DimensionUsage name="Jenis Zakat" source="Jenis Zakat" foreignKey="jenis_zakat_key"/>
+    <Dimension name="Kategori Indeks">
+      <Hierarchy hasAll="true" allMemberName="Semua Kategori">
+        <Level name="Kategori" column="kategori" type="String" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+
+    <Measure name="Uang Diterima (Rp)" column="uang_diterima_rp" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Uang Tersalur (Rp)" column="uang_tersalur_rp" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Beras Diterima (kg)" column="beras_diterima_kg" aggregator="sum" formatString="#,##0.00"/>
+    <Measure name="Beras Tersalur (kg)" column="beras_tersalur_kg" aggregator="sum" formatString="#,##0.00"/>
+    <Measure name="Rata-rata Indeks" column="indeks_pemerataan" aggregator="avg" formatString="#,##0.0"/>
+    <Measure name="Jumlah Kab Kota" column="lokasi_key" aggregator="distinct-count" formatString="#,##0"/>
+  </Cube>
+
+  <!-- ===================================================== DW 3: PEMBAYARAN -->
+  <Cube name="Pembayaran" caption="DW 3 Pembayaran Zakat">
+    <Table name="fakta_pembayaran"/>
+    <DimensionUsage name="Waktu" source="Waktu" foreignKey="waktu_key"/>
+    <DimensionUsage name="Periode Ramadan" source="Periode Ramadan" foreignKey="waktu_key"/>
+    <DimensionUsage name="Jenis Zakat" source="Jenis Zakat" foreignKey="jenis_zakat_key"/>
+    <DimensionUsage name="Lokasi Muzakki" source="Lokasi" foreignKey="lokasi_muzakki_key"/>
+    <Dimension name="Metode Pembayaran" foreignKey="metode_key">
+      <Hierarchy hasAll="true" allMemberName="Semua Metode" primaryKey="metode_key">
+        <Table name="dim_metode_pembayaran"/>
+        <Level name="Kanal" column="nama_kanal" type="String" uniqueMembers="true"/>
+        <Level name="Penyedia" column="kode" nameColumn="penyedia" type="String" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Status Pembayaran" foreignKey="status_key">
+      <Hierarchy hasAll="true" allMemberName="Semua Status" primaryKey="status_key">
+        <Table name="dim_status_pembayaran"/>
+        <Level name="Status" column="kode" nameColumn="nama" type="String" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Jam Pesanan">
+      <Hierarchy hasAll="true" allMemberName="Semua Jam">
+        <Level name="Jam" column="jam" type="Numeric" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+
+    <Measure name="Total Dibayar (Rp)" column="total_dibayar_rp" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Nilai Zakat (Rp)" column="nilai_zakat_rp" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Jumlah Pesanan" column="transaksi_id" aggregator="count" formatString="#,##0"/>
+    <!-- is_berhasil bertipe boolean (tinyint); dijadikan angka supaya bisa dijumlahkan -->
+    <Measure name="Pesanan Berhasil" aggregator="sum" formatString="#,##0">
+      <MeasureExpression>
+        <SQL dialect="generic">is_berhasil + 0</SQL>
+      </MeasureExpression>
+    </Measure>
+    <Measure name="Rata-rata Menit Sampai Bayar" column="menit_sampai_bayar" aggregator="avg" formatString="#,##0.0"/>
+    <CalculatedMember name="Tingkat Berhasil" dimension="Measures"
+        formula="IIf([Measures].[Jumlah Pesanan] = 0, NULL, [Measures].[Pesanan Berhasil] / [Measures].[Jumlah Pesanan])">
+      <CalculatedMemberProperty name="FORMAT_STRING" value="0.0%"/>
+    </CalculatedMember>
+  </Cube>
+
+</Schema>

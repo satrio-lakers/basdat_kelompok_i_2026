@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+  <info>
+    <name>11_fakta_aliran_zakat</name>
+    <description>DW 2 - aliran zakat dari daerah muzakki ke daerah panti.</description>
+    <extended_description/>
+    <trans_version/>
+    <trans_type>Normal</trans_type>
+    <directory>/</directory>
+  <parameters>
+    <parameter>
+      <name>DB_HOST</name>
+      <default_value>localhost</default_value>
+      <description>Host MySQL</description>
+    </parameter>
+    <parameter>
+      <name>DB_PORT</name>
+      <default_value>3306</default_value>
+      <description>Port MySQL</description>
+    </parameter>
+    <parameter>
+      <name>DB_USER</name>
+      <default_value>root</default_value>
+      <description>User MySQL</description>
+    </parameter>
+    <parameter>
+      <name>DB_PASS</name>
+      <default_value></default_value>
+      <description>Password MySQL (kosong untuk Laragon/XAMPP bawaan)</description>
+    </parameter>
+    <parameter>
+      <name>SRC_DB</name>
+      <default_value>zakat_uas</default_value>
+      <description>Database website (sumber)</description>
+    </parameter>
+    <parameter>
+      <name>DW_DB</name>
+      <default_value>zakat_dw</default_value>
+      <description>Database data warehouse (tujuan)</description>
+    </parameter>
+  </parameters>
+    <size_rowset>10000</size_rowset>
+    <sleep_time_empty>50</sleep_time_empty>
+    <sleep_time_full>50</sleep_time_full>
+    <unique_connections>N</unique_connections>
+    <feedback_shown>Y</feedback_shown>
+    <feedback_size>50000</feedback_size>
+    <using_thread_priorities>Y</using_thread_priorities>
+    <shared_objects_file/>
+    <capture_step_performance>N</capture_step_performance>
+    <step_performance_capturing_delay>1000</step_performance_capturing_delay>
+    <step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
+    <dependencies>
+    </dependencies>
+    <partitionschemas>
+    </partitionschemas>
+    <slaveservers>
+    </slaveservers>
+    <clusterschemas>
+    </clusterschemas>
+    <created_user>-</created_user>
+    <created_date>2026/12/13 12:00:00.000</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/12/13 12:00:00.000</modified_date>
+    <key_for_session_key/>
+    <is_key_private>N</is_key_private>
+  </info>
+  <notepads>
+    <notepad>
+      <note>DW 2 - aliran zakat dari daerah muzakki ke daerah panti.</note>
+      <xloc>40</xloc>
+      <yloc>20</yloc>
+      <width>560</width>
+      <heigth>60</heigth>
+      <fontname>Segoe UI</fontname>
+      <fontsize>9</fontsize>
+      <fontbold>N</fontbold>
+      <fontitalic>N</fontitalic>
+      <fontcolorred>14</fontcolorred>
+      <fontcolorgreen>58</fontcolorgreen>
+      <fontcolorblue>90</fontcolorblue>
+      <backgroundcolorred>201</backgroundcolorred>
+      <backgroundcolorgreen>232</backgroundcolorgreen>
+      <backgroundcolorblue>251</backgroundcolorblue>
+      <bordercolorred>14</bordercolorred>
+      <bordercolorgreen>58</bordercolorgreen>
+      <bordercolorblue>90</bordercolorblue>
+      <drawshadow>Y</drawshadow>
+    </notepad>
+  </notepads>
+  <connection>
+    <name>zakat_uas</name>
+    <server>${DB_HOST}</server>
+    <type>MYSQL</type>
+    <access>Native</access>
+    <database>${SRC_DB}</database>
+    <port>${DB_PORT}</port>
+    <username>${DB_USER}</username>
+    <password>${DB_PASS}</password>
+    <servername/>
+    <data_tablespace/>
+    <index_tablespace/>
+    <attributes>
+      <attribute>
+        <code>EXTRA_OPTION_MYSQL.characterEncoding</code>
+        <attribute>UTF-8</attribute>
+      </attribute>
+      <attribute>
+        <code>EXTRA_OPTION_MYSQL.useUnicode</code>
+        <attribute>true</attribute>
+      </attribute>
+      <attribute>
+        <code>EXTRA_OPTION_MYSQL.useSSL</code>
+        <attribute>false</attribute>
+      </attribute>
+      <attribute>
+        <code>EXTRA_OPTION_MYSQL.allowPublicKeyRetrieval</code>
+        <attribute>true</attribute>
+      </attribute>
+      <attribute>
+        <code>EXTRA_OPTION_MYSQL.zeroDateTimeBehavior</code>
+        <attribute>CONVERT_TO_NULL</attribute>
+      </attribute>
+      <attribute>
+        <code>FORCE_IDENTIFIERS_TO_LOWERCASE</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>FORCE_IDENTIFIERS_TO_UPPERCASE</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>IS_CLUSTERED</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>PORT_NUMBER</code>
+        <attribute>${DB_PORT}</attribute>
+      </attribute>
+      <attribute>
+        <code>PRESERVE_RESERVED_WORD_CASE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>QUOTE_ALL_FIELDS</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>STREAM_RESULTS</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>SUPPORTS_BOOLEAN_DATA_TYPE</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>SUPPORTS_TIMESTAMP_DATA_TYPE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>USE_POOLING</code>
+        <attribute>N</attribute>
+      </attribute>
+    </attributes>
+  </connection>
+  <connection>
+    <name>zakat_dw</name>
+    <server>${DB_HOST}</server>
+    <type>MYSQL</type>
+    <access>Native</access>
+    <database>${DW_DB}</database>
+    <port>${DB_PORT}</port>
+    <username>${DB_USER}</username>
+    <password>${DB_PASS}</password>
+    <servername/>
+    <data_tablespace/>
+    <index_tablespace/>
+    <attributes>
+      <attribute>
+        <code>EXTRA_OPTION_MYSQL.characterEncoding</code>
+        <attribute>UTF-8</attribute>
+      </attribute>
+      <attribute>
+        <code>EXTRA_OPTION_MYSQL.useUnicode</code>
+        <attribute>true</attribute>
+      </attribute>
+      <attribute>
+        <code>EXTRA_OPTION_MYSQL.useSSL</code>
+        <attribute>false</attribute>
+      </attribute>
+      <attribute>
+        <code>EXTRA_OPTION_MYSQL.allowPublicKeyRetrieval</code>
+        <attribute>true</attribute>
+      </attribute>
+      <attribute>
+        <code>EXTRA_OPTION_MYSQL.zeroDateTimeBehavior</code>
+        <attribute>CONVERT_TO_NULL</attribute>
+      </attribute>
+      <attribute>
+        <code>FORCE_IDENTIFIERS_TO_LOWERCASE</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>FORCE_IDENTIFIERS_TO_UPPERCASE</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>IS_CLUSTERED</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>PORT_NUMBER</code>
+        <attribute>${DB_PORT}</attribute>
+      </attribute>
+      <attribute>
+        <code>PRESERVE_RESERVED_WORD_CASE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>QUOTE_ALL_FIELDS</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>STREAM_RESULTS</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>SUPPORTS_BOOLEAN_DATA_TYPE</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>SUPPORTS_TIMESTAMP_DATA_TYPE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>USE_POOLING</code>
+        <attribute>N</attribute>
+      </attribute>
+    </attributes>
+  </connection>
+  <order>
+    <hop>
+      <from>Extract + Transform (fakta_aliran_zakat)</from>
+      <to>Load ke fakta_aliran_zakat</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <step>
+    <name>Extract + Transform (fakta_aliran_zakat)</name>
+    <type>TableInput</type>
+    <description>Ambil data dari database website lalu ubah ke bentuk fakta_aliran_zakat</description>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>zakat_dw</connection>
+    <sql>-- DW 2: aliran zakat dari daerah muzakki ke daerah panti (transaksi yang sudah dibayar)
+SELECT x.id AS transaksi_id,
+       CAST(DATE_FORMAT(x.dibayar, '%Y%m%d') AS UNSIGNED) AS waktu_key,
+       dm.muzakki_key,
+       lm.lokasi_key AS lokasi_muzakki_key,
+       lp.lokasi_key AS lokasi_panti_key,
+       dy.yayasan_key,
+       j.jenis_zakat_key,
+       ROUND(x.nilai, 2) AS nilai_zakat_rp,
+       x.kg AS beras_kg,
+       IF(x.muzakki_provinsi IS NOT NULL AND BINARY x.muzakki_provinsi &lt;&gt; BINARY x.panti_provinsi, 1, 0) AS is_lintas_provinsi
+FROM (
+  SELECT t.id, t.user_id, t.yayasan_id, t.jenis_zakat, t.status_pembayaran, t.status_penyaluran, t.metode_pembayaran,
+         t.total_nominal,
+         CASE WHEN t.jenis_zakat = 'fitrah' THEN t.total_nominal - t.biaya_admin_snapshot - t.ongkir_snapshot ELSE t.total_nominal END AS nilai,
+         CASE WHEN t.jenis_zakat = 'fitrah' THEN COALESCE(tf.total_beras_kg, 0) ELSE 0 END AS kg,
+         COALESCE(tf.jumlah_jiwa, 0) AS jumlah_jiwa,
+         t.paid_at + INTERVAL 7 HOUR AS dibayar,
+         COALESCE(t.created_at, t.paid_at, UTC_TIMESTAMP()) + INTERVAL 7 HOUR AS dibuat,
+         IF(t.status_pembayaran = 'simulated_paid', 1, 0) AS berhasil,
+         y.provinsi AS panti_provinsi, y.kota_kabupaten AS panti_kab,
+         u.provinsi AS muzakki_provinsi, u.kota_kabupaten AS muzakki_kab
+  FROM ${SRC_DB}.transaksi_zakat t
+  JOIN ${SRC_DB}.yayasan y ON y.id = t.yayasan_id
+  JOIN ${SRC_DB}.user u ON u.id = t.user_id
+  LEFT JOIN ${SRC_DB}.transaksi_fitrah tf ON tf.transaksi_id = t.id
+) x
+JOIN ${DW_DB}.dim_muzakki dm ON dm.user_id = x.user_id
+JOIN ${DW_DB}.dim_yayasan dy ON dy.yayasan_id = x.yayasan_id
+JOIN ${DW_DB}.dim_jenis_zakat j ON j.kode = x.jenis_zakat
+JOIN ${DW_DB}.dim_lokasi lp ON lp.provinsi = x.panti_provinsi AND lp.kab_kota = x.panti_kab
+LEFT JOIN ${DW_DB}.dim_lokasi lm ON x.muzakki_provinsi &lt;&gt; '' AND x.muzakki_kab &lt;&gt; ''
+      AND lm.provinsi = x.muzakki_provinsi AND lm.kab_kota = x.muzakki_kab
+WHERE x.berhasil = 1 AND x.dibayar IS NOT NULL
+ORDER BY x.id</sql>
+    <limit>0</limit>
+    <lookup/>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>Y</variables_active>
+    <lazy_conversion_active>N</lazy_conversion_active>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>160</xloc>
+      <yloc>200</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Load ke fakta_aliran_zakat</name>
+    <type>TableOutput</type>
+    <description>Simpan ke zakat_dw.fakta_aliran_zakat</description>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>zakat_dw</connection>
+    <schema/>
+    <table>fakta_aliran_zakat</table>
+    <commit>1000</commit>
+    <truncate>N</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field/>
+    <fields>
+      <field>
+        <column_name>transaksi_id</column_name>
+        <stream_name>transaksi_id</stream_name>
+      </field>
+      <field>
+        <column_name>waktu_key</column_name>
+        <stream_name>waktu_key</stream_name>
+      </field>
+      <field>
+        <column_name>muzakki_key</column_name>
+        <stream_name>muzakki_key</stream_name>
+      </field>
+      <field>
+        <column_name>lokasi_muzakki_key</column_name>
+        <stream_name>lokasi_muzakki_key</stream_name>
+      </field>
+      <field>
+        <column_name>lokasi_panti_key</column_name>
+        <stream_name>lokasi_panti_key</stream_name>
+      </field>
+      <field>
+        <column_name>yayasan_key</column_name>
+        <stream_name>yayasan_key</stream_name>
+      </field>
+      <field>
+        <column_name>jenis_zakat_key</column_name>
+        <stream_name>jenis_zakat_key</stream_name>
+      </field>
+      <field>
+        <column_name>nilai_zakat_rp</column_name>
+        <stream_name>nilai_zakat_rp</stream_name>
+      </field>
+      <field>
+        <column_name>beras_kg</column_name>
+        <stream_name>beras_kg</stream_name>
+      </field>
+      <field>
+        <column_name>is_lintas_provinsi</column_name>
+        <stream_name>is_lintas_provinsi</stream_name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>480</xloc>
+      <yloc>200</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step_error_handling>
+  </step_error_handling>
+  <slave-step-copy-partition-distribution>
+  </slave-step-copy-partition-distribution>
+  <slave_transformation>N</slave_transformation>
+  <attributes/>
+</transformation>

@@ -2,27 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use Carbon\CarbonImmutable;
+use App\Support\IndeksPemerataan;
+use App\Support\OlapDw;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\View\View;
 
 /**
- * Peta 3D persebaran zakat. Sementara membaca database website; nanti diganti data warehouse.
+ * Data warna peta 3D (JSON) untuk tab DW 2 dashboard /analitik. Hanya membaca data warehouse zakat_dw.
  */
 class PetaZakatController extends Controller
 {
-    public function index(): View
-    {
-        $tahun = DB::table('transaksi_zakat')->whereNotNull('paid_at')->pluck('paid_at')
-            ->map(fn ($waktu) => (int) CarbonImmutable::parse($waktu, 'UTC')->timezone('Asia/Jakarta')->year)
-            ->push((int) now('Asia/Jakarta')->year)
-            ->unique()->sortDesc()->values();
-
-        return view('analitik.peta', compact('tahun'));
-    }
-
     public function data(Request $request): JsonResponse
     {
         $filter = $request->validate([
@@ -31,51 +21,48 @@ class PetaZakatController extends Controller
             'bulan' => ['nullable', 'integer', 'between:1,12'],
             'hari' => ['nullable', 'integer', 'between:1,31'],
             'jenis' => ['nullable', 'in:fitrah,mal'],
+            'dari' => ['nullable', 'date_format:Y-m'],
+            'sampai' => ['nullable', 'date_format:Y-m'],
+            'ramadan' => ['nullable', 'boolean'],
         ]);
 
-        $panti = DB::table('yayasan')
-            ->where('status_verif', 'verified')
-            ->where('is_active', true)
-            ->groupBy('provinsi', 'kota_kabupaten')
-            ->selectRaw('provinsi, kota_kabupaten, COUNT(*) AS panti, SUM(jumlah_mustahik_layak) AS mustahik')
+        // Semua dari data warehouse: panti dari dim_yayasan, zakat dari fakta_penyaluran (tanggal bayar WIB di dim_waktu).
+        $dw = DB::connection('dw');
+        $panti = $dw->table('dim_yayasan as y')
+            ->join('dim_lokasi as l', 'l.lokasi_key', '=', 'y.lokasi_key')
+            ->where('y.status_verif', 'verified')
+            ->where('y.is_active', true)
+            ->groupBy('l.provinsi', 'l.kab_kota')
+            ->selectRaw('l.provinsi, l.kab_kota, COUNT(*) AS panti, SUM(y.mustahik_layak) AS mustahik')
             ->get();
 
-        $transaksi = DB::table('transaksi_zakat')
-            ->join('yayasan', 'yayasan.id', '=', 'transaksi_zakat.yayasan_id')
-            ->leftJoin('transaksi_fitrah', 'transaksi_fitrah.transaksi_id', '=', 'transaksi_zakat.id')
-            ->where('transaksi_zakat.status_pembayaran', 'simulated_paid')
-            ->when($filter['jenis'] ?? null, fn ($q, $jenis) => $q->where('transaksi_zakat.jenis_zakat', $jenis));
-        if (! empty($filter['tahun'])) {
-            [$dari, $sampai] = $this->rentang($filter);
-            $transaksi->where('transaksi_zakat.paid_at', '>=', $dari)->where('transaksi_zakat.paid_at', '<', $sampai);
-        }
-        // Nilai zakat fitrah = nilai berasnya saja (tanpa biaya admin dan ongkos kirim).
-        $nilai = "CASE WHEN transaksi_zakat.jenis_zakat = 'fitrah' THEN transaksi_zakat.total_nominal - transaksi_zakat.biaya_admin_snapshot - transaksi_zakat.ongkir_snapshot ELSE transaksi_zakat.total_nominal END";
-        $selesai = "transaksi_zakat.status_penyaluran = 'selesai'";
-        $masuk = $transaksi
-            ->groupBy('yayasan.provinsi', 'yayasan.kota_kabupaten')
-            ->selectRaw("yayasan.provinsi, yayasan.kota_kabupaten,
-                SUM($nilai) AS uang,
-                SUM(CASE WHEN $selesai THEN $nilai ELSE 0 END) AS uang_tersalur,
-                SUM(COALESCE(transaksi_fitrah.total_beras_kg, 0)) AS beras,
-                SUM(CASE WHEN $selesai THEN COALESCE(transaksi_fitrah.total_beras_kg, 0) ELSE 0 END) AS beras_tersalur,
-                COUNT(*) AS transaksi")
-            ->get()
-            ->keyBy(fn ($b) => $b->provinsi.'|'.$b->kota_kabupaten);
+        $jenis = $dw->table('dim_jenis_zakat')->pluck('jenis_zakat_key', 'kode');
+        // nilai_zakat_rp sudah tanpa biaya admin dan ongkos kirim untuk fitrah (diatur ETL).
+        $masuk = OlapDw::waktu($dw->table('fakta_penyaluran as f'), $filter)
+            ->join('dim_lokasi as l', 'l.lokasi_key', '=', 'f.lokasi_key')
+            ->when($filter['jenis'] ?? null, fn ($q, $kode) => $q->where('f.jenis_zakat_key', $jenis[$kode] ?? 0))
+            ->groupBy('l.provinsi', 'l.kab_kota')
+            ->selectRaw('l.provinsi, l.kab_kota,
+                SUM(f.nilai_zakat_rp) AS uang,
+                SUM(CASE WHEN f.is_tersalur = 1 THEN f.nilai_zakat_rp ELSE 0 END) AS uang_tersalur,
+                SUM(f.beras_kg) AS beras,
+                SUM(CASE WHEN f.is_tersalur = 1 THEN f.beras_kg ELSE 0 END) AS beras_tersalur,
+                COUNT(*) AS transaksi')
+            ->get();
 
         $kosong = ['panti' => 0, 'mustahik' => 0, 'uang' => 0.0, 'uang_tersalur' => 0.0, 'beras' => 0.0, 'beras_tersalur' => 0.0, 'transaksi' => 0];
         $kabkota = [];
         foreach ($panti as $b) {
-            $kabkota[$b->provinsi][$b->kota_kabupaten] = [...$kosong, 'panti' => (int) $b->panti, 'mustahik' => (int) $b->mustahik];
+            $kabkota[$b->provinsi][$b->kab_kota] = [...$kosong, 'panti' => (int) $b->panti, 'mustahik' => (int) $b->mustahik];
         }
         // Zakat ke panti yang kini nonaktif tetap dihitung.
         foreach ($masuk as $b) {
-            $baris = $kabkota[$b->provinsi][$b->kota_kabupaten] ?? $kosong;
+            $baris = $kabkota[$b->provinsi][$b->kab_kota] ?? $kosong;
             foreach (['uang', 'uang_tersalur', 'beras', 'beras_tersalur'] as $kolom) {
                 $baris[$kolom] = round((float) $b->{$kolom}, 2);
             }
             $baris['transaksi'] = (int) $b->transaksi;
-            $kabkota[$b->provinsi][$b->kota_kabupaten] = $baris;
+            $kabkota[$b->provinsi][$b->kab_kota] = $baris;
         }
 
         $provinsi = [];
@@ -89,11 +76,12 @@ class PetaZakatController extends Controller
                 'wilayah_berpanti' => $wilayah->where('panti', '>', 0)->count(),
                 'wilayah_menerima' => $wilayah->filter(fn ($w) => $w['transaksi'] > 0)->count(),
             ];
-            foreach ($wilayah as $namaWilayah => $w) {
-                foreach (['uang', 'beras'] as $dasar) {
-                    [$indeks, $kategori] = $this->pemerataan($w, $jumlah, $dasar);
+            foreach (['uang', 'beras'] as $dasar) {
+                $rata = IndeksPemerataan::rataProvinsi($wilayah->map(fn ($w) => [$w[$dasar], $w['mustahik']]));
+                foreach ($wilayah as $namaWilayah => $w) {
+                    $indeks = IndeksPemerataan::hitung($w[$dasar], $w['mustahik'], $rata);
                     $kabkota[$nama][$namaWilayah]['indeks_'.$dasar] = $indeks;
-                    $kabkota[$nama][$namaWilayah]['kategori_'.$dasar] = $kategori;
+                    $kabkota[$nama][$namaWilayah]['kategori_'.$dasar] = $this->kategoriPeta($indeks, $w['panti']);
                 }
             }
         }
@@ -101,49 +89,15 @@ class PetaZakatController extends Controller
         return response()->json(['provinsi' => $provinsi, 'kabkota' => (object) $kabkota]);
     }
 
-    /**
-     * Indeks pemerataan: penerimaan per mustahik wilayah dibanding rata-rata provinsinya (maksimum 100).
-     *
-     * @return array{0: int, 1: string}
-     */
-    private function pemerataan(array $wilayah, array $provinsi, string $dasar): array
+    /** Kategori dari IndeksPemerataan, dengan nama kunci warna di resources/js/peta/data.js. */
+    private function kategoriPeta(int $indeks, int $panti): string
     {
-        if ($wilayah[$dasar] <= 0) {
-            return [0, $wilayah['panti'] > 0 ? 'belum' : 'tanpa_panti'];
-        }
-        $rata = $provinsi[$dasar] / max(1, $provinsi['mustahik']);
-        $indeks = (int) min(100, max(1, round($wilayah[$dasar] / max(1, $wilayah['mustahik']) / $rata * 100)));
-        $kategori = match (true) {
-            $indeks >= 75 => 'sangat',
-            $indeks >= 50 => 'cukup',
-            $indeks >= 25 => 'kurang',
-            default => 'sangat_kurang',
-        };
-
-        return [$indeks, $kategori];
-    }
-
-    /**
-     * @return array{0: CarbonImmutable, 1: CarbonImmutable} rentang [dari, sampai) dalam UTC
-     */
-    private function rentang(array $filter): array
-    {
-        $awal = CarbonImmutable::create((int) $filter['tahun'], 1, 1, 0, 0, 0, 'Asia/Jakarta');
-        if (! empty($filter['bulan'])) {
-            $awal = $awal->month((int) $filter['bulan']);
-            if (! empty($filter['hari'])) {
-                $awal = $awal->day(min((int) $filter['hari'], $awal->daysInMonth));
-                $akhir = $awal->addDay();
-            } else {
-                $akhir = $awal->addMonth();
-            }
-        } elseif (! empty($filter['kuartal'])) {
-            $awal = $awal->month(((int) $filter['kuartal'] - 1) * 3 + 1);
-            $akhir = $awal->addMonths(3);
-        } else {
-            $akhir = $awal->addYear();
+        if ($indeks === 0) {
+            return $panti > 0 ? 'belum' : 'tanpa_panti';
         }
 
-        return [$awal->utc(), $akhir->utc()];
+        $kategori = IndeksPemerataan::kategori($indeks); // cukup, kurang, sangat_kurang dipakai apa adanya
+
+        return $kategori === 'sangat_terjangkau' ? 'sangat' : $kategori;
     }
 }

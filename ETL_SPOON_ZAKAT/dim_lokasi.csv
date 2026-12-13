@@ -1,0 +1,514 @@
+kelompok_wilayah,provinsi,kab_kota,is_ibu_kota
+Sumatera,Aceh,"Banda Aceh",1
+Sumatera,Aceh,Langsa,0
+Sumatera,Aceh,Lhokseumawe,0
+Sumatera,Aceh,Sabang,0
+Sumatera,Aceh,Subulussalam,0
+Sumatera,Aceh,"Kab. Aceh Barat",0
+Sumatera,Aceh,"Kab. Aceh Barat Daya",0
+Sumatera,Aceh,"Kab. Aceh Besar",0
+Sumatera,Aceh,"Kab. Aceh Jaya",0
+Sumatera,Aceh,"Kab. Aceh Selatan",0
+Sumatera,Aceh,"Kab. Aceh Singkil",0
+Sumatera,Aceh,"Kab. Aceh Tamiang",0
+Sumatera,Aceh,"Kab. Aceh Tengah",0
+Sumatera,Aceh,"Kab. Aceh Tenggara",0
+Sumatera,Aceh,"Kab. Aceh Timur",0
+Sumatera,Aceh,"Kab. Aceh Utara",0
+Sumatera,Aceh,"Kab. Bener Meriah",0
+Sumatera,Aceh,"Kab. Bireuen",0
+Sumatera,Aceh,"Kab. Gayo Lues",0
+Sumatera,Aceh,"Kab. Nagan Raya",0
+Sumatera,Aceh,"Kab. Pidie",0
+Sumatera,Aceh,"Kab. Pidie Jaya",0
+Sumatera,Aceh,"Kab. Simeulue",0
+Sumatera,"Sumatera Utara","Kota Medan",1
+Sumatera,"Sumatera Utara","Kota Binjai",0
+Sumatera,"Sumatera Utara","Kota Gunungsitoli",0
+Sumatera,"Sumatera Utara","Kota Padangsidimpuan",0
+Sumatera,"Sumatera Utara","Kota Pematangsiantar",0
+Sumatera,"Sumatera Utara","Kota Sibolga",0
+Sumatera,"Sumatera Utara","Kota Tanjungbalai",0
+Sumatera,"Sumatera Utara","Kota Tebing Tinggi",0
+Sumatera,"Sumatera Utara","Kab. Asahan",0
+Sumatera,"Sumatera Utara","Kab. Batubara",0
+Sumatera,"Sumatera Utara","Kab. Dairi",0
+Sumatera,"Sumatera Utara","Kab. Deli Serdang",0
+Sumatera,"Sumatera Utara","Kab. Humbang Hasundutan",0
+Sumatera,"Sumatera Utara","Kab. Karo",0
+Sumatera,"Sumatera Utara","Kab. Labuhanbatu",0
+Sumatera,"Sumatera Utara","Kab. Labuhanbatu Selatan",0
+Sumatera,"Sumatera Utara","Kab. Labuhanbatu Utara",0
+Sumatera,"Sumatera Utara","Kab. Langkat",0
+Sumatera,"Sumatera Utara","Kab. Mandailing Natal",0
+Sumatera,"Sumatera Utara","Kab. Nias",0
+Sumatera,"Sumatera Utara","Kab. Nias Barat",0
+Sumatera,"Sumatera Utara","Kab. Nias Selatan",0
+Sumatera,"Sumatera Utara","Kab. Nias Utara",0
+Sumatera,"Sumatera Utara","Kab. Padang Lawas",0
+Sumatera,"Sumatera Utara","Kab. Padang Lawas Utara",0
+Sumatera,"Sumatera Utara","Kab. Pakpak Bharat",0
+Sumatera,"Sumatera Utara","Kab. Samosir",0
+Sumatera,"Sumatera Utara","Kab. Serdang Bedagai",0
+Sumatera,"Sumatera Utara","Kab. Simalungun",0
+Sumatera,"Sumatera Utara","Kab. Tapanuli Selatan",0
+Sumatera,"Sumatera Utara","Kab. Tapanuli Tengah",0
+Sumatera,"Sumatera Utara","Kab. Tapanuli Utara",0
+Sumatera,"Sumatera Utara","Kab. Toba",0
+Sumatera,"Sumatera Barat","Kota Padang",1
+Sumatera,"Sumatera Barat","Kota Bukittinggi",0
+Sumatera,"Sumatera Barat","Kota Padang Panjang",0
+Sumatera,"Sumatera Barat","Kota Pariaman",0
+Sumatera,"Sumatera Barat","Kota Payakumbuh",0
+Sumatera,"Sumatera Barat","Kota Sawahlunto",0
+Sumatera,"Sumatera Barat","Kota Solok",0
+Sumatera,"Sumatera Barat","Kab. Agam",0
+Sumatera,"Sumatera Barat","Kab. Dharmasraya",0
+Sumatera,"Sumatera Barat","Kab. Kepulauan Mentawai",0
+Sumatera,"Sumatera Barat","Kab. Lima Puluh Kota",0
+Sumatera,"Sumatera Barat","Kab. Padang Pariaman",0
+Sumatera,"Sumatera Barat","Kab. Pasaman",0
+Sumatera,"Sumatera Barat","Kab. Pasaman Barat",0
+Sumatera,"Sumatera Barat","Kab. Pesisir Selatan",0
+Sumatera,"Sumatera Barat","Kab. Sijunjung",0
+Sumatera,"Sumatera Barat","Kab. Solok",0
+Sumatera,"Sumatera Barat","Kab. Solok Selatan",0
+Sumatera,"Sumatera Barat","Kab. Tanah Datar",0
+Sumatera,Riau,"Kota Pekanbaru",1
+Sumatera,Riau,"Kota Dumai",0
+Sumatera,Riau,"Kab. Bengkalis",0
+Sumatera,Riau,"Kab. Indragiri Hilir",0
+Sumatera,Riau,"Kab. Indragiri Hulu",0
+Sumatera,Riau,"Kab. Kampar",0
+Sumatera,Riau,"Kab. Kepulauan Meranti",0
+Sumatera,Riau,"Kab. Kuantan Singingi",0
+Sumatera,Riau,"Kab. Pelalawan",0
+Sumatera,Riau,"Kab. Rokan Hilir",0
+Sumatera,Riau,"Kab. Rokan Hulu",0
+Sumatera,Riau,"Kab. Siak",0
+Sumatera,"Kepulauan Riau","Kota Batam",0
+Sumatera,"Kepulauan Riau","Kota Tanjungpinang",1
+Sumatera,"Kepulauan Riau","Kab. Bintan",0
+Sumatera,"Kepulauan Riau","Kab. Karimun",0
+Sumatera,"Kepulauan Riau","Kab. Kepulauan Anambas",0
+Sumatera,"Kepulauan Riau","Kab. Lingga",0
+Sumatera,"Kepulauan Riau","Kab. Natuna",0
+Sumatera,Jambi,"Kota Jambi",1
+Sumatera,Jambi,"Kota Sungai Penuh",0
+Sumatera,Jambi,"Kab. Batanghari",0
+Sumatera,Jambi,"Kab. Bungo",0
+Sumatera,Jambi,"Kab. Kerinci",0
+Sumatera,Jambi,"Kab. Merangin",0
+Sumatera,Jambi,"Kab. Muaro Jambi",0
+Sumatera,Jambi,"Kab. Sarolangun",0
+Sumatera,Jambi,"Kab. Tanjung Jabung Barat",0
+Sumatera,Jambi,"Kab. Tanjung Jabung Timur",0
+Sumatera,Jambi,"Kab. Tebo",0
+Sumatera,"Sumatera Selatan","Kota Palembang",1
+Sumatera,"Sumatera Selatan","Kota Lubuklinggau",0
+Sumatera,"Sumatera Selatan","Kota Pagar Alam",0
+Sumatera,"Sumatera Selatan","Kota Prabumulih",0
+Sumatera,"Sumatera Selatan","Kab. Banyuasin",0
+Sumatera,"Sumatera Selatan","Kab. Empat Lawang",0
+Sumatera,"Sumatera Selatan","Kab. Lahat",0
+Sumatera,"Sumatera Selatan","Kab. Muara Enim",0
+Sumatera,"Sumatera Selatan","Kab. Musi Banyuasin",0
+Sumatera,"Sumatera Selatan","Kab. Musi Rawas",0
+Sumatera,"Sumatera Selatan","Kab. Musi Rawas Utara",0
+Sumatera,"Sumatera Selatan","Kab. Ogan Ilir",0
+Sumatera,"Sumatera Selatan","Kab. Ogan Komering Ilir",0
+Sumatera,"Sumatera Selatan","Kab. Ogan Komering Ulu",0
+Sumatera,"Sumatera Selatan","Kab. Ogan Komering Ulu Selatan",0
+Sumatera,"Sumatera Selatan","Kab. Ogan Komering Ulu Timur",0
+Sumatera,"Sumatera Selatan","Kab. Penukal Abab Lematang Ilir",0
+Sumatera,"Kepulauan Bangka Belitung","Kota Pangkalpinang",1
+Sumatera,"Kepulauan Bangka Belitung","Kab. Bangka",0
+Sumatera,"Kepulauan Bangka Belitung","Kab. Bangka Barat",0
+Sumatera,"Kepulauan Bangka Belitung","Kab. Bangka Selatan",0
+Sumatera,"Kepulauan Bangka Belitung","Kab. Bangka Tengah",0
+Sumatera,"Kepulauan Bangka Belitung","Kab. Belitung",0
+Sumatera,"Kepulauan Bangka Belitung","Kab. Belitung Timur",0
+Sumatera,Bengkulu,"Kota Bengkulu",1
+Sumatera,Bengkulu,"Kab. Bengkulu Selatan",0
+Sumatera,Bengkulu,"Kab. Bengkulu Tengah",0
+Sumatera,Bengkulu,"Kab. Bengkulu Utara",0
+Sumatera,Bengkulu,"Kab. Kaur",0
+Sumatera,Bengkulu,"Kab. Kepahiang",0
+Sumatera,Bengkulu,"Kab. Lebong",0
+Sumatera,Bengkulu,"Kab. Mukomuko",0
+Sumatera,Bengkulu,"Kab. Rejang Lebong",0
+Sumatera,Bengkulu,"Kab. Seluma",0
+Sumatera,Lampung,"Kota Bandar Lampung",1
+Sumatera,Lampung,"Kota Metro",0
+Sumatera,Lampung,"Kab. Lampung Barat",0
+Sumatera,Lampung,"Kab. Lampung Selatan",0
+Sumatera,Lampung,"Kab. Lampung Tengah",0
+Sumatera,Lampung,"Kab. Lampung Timur",0
+Sumatera,Lampung,"Kab. Lampung Utara",0
+Sumatera,Lampung,"Kab. Mesuji",0
+Sumatera,Lampung,"Kab. Pesawaran",0
+Sumatera,Lampung,"Kab. Pesisir Barat",0
+Sumatera,Lampung,"Kab. Pringsewu",0
+Sumatera,Lampung,"Kab. Tanggamus",0
+Sumatera,Lampung,"Kab. Tulang Bawang",0
+Sumatera,Lampung,"Kab. Tulang Bawang Barat",0
+Sumatera,Lampung,"Kab. Way Kanan",0
+Jawa,"DKI Jakarta","Kota Jakarta Pusat",1
+Jawa,"DKI Jakarta","Kota Jakarta Barat",0
+Jawa,"DKI Jakarta","Kota Jakarta Selatan",0
+Jawa,"DKI Jakarta","Kota Jakarta Timur",0
+Jawa,"DKI Jakarta","Kota Jakarta Utara",0
+Jawa,"DKI Jakarta","Kab. Kepulauan Seribu",0
+Jawa,"Jawa Barat","Kota Bandung",1
+Jawa,"Jawa Barat","Kota Bekasi",0
+Jawa,"Jawa Barat","Kota Bogor",0
+Jawa,"Jawa Barat","Kota Cimahi",0
+Jawa,"Jawa Barat","Kota Cirebon",0
+Jawa,"Jawa Barat","Kota Depok",0
+Jawa,"Jawa Barat","Kota Sukabumi",0
+Jawa,"Jawa Barat","Kota Tasikmalaya",0
+Jawa,"Jawa Barat","Kota Banjar",0
+Jawa,"Jawa Barat","Kab. Bandung",0
+Jawa,"Jawa Barat","Kab. Bandung Barat",0
+Jawa,"Jawa Barat","Kab. Bekasi",0
+Jawa,"Jawa Barat","Kab. Bogor",0
+Jawa,"Jawa Barat","Kab. Ciamis",0
+Jawa,"Jawa Barat","Kab. Cianjur",0
+Jawa,"Jawa Barat","Kab. Cirebon",0
+Jawa,"Jawa Barat","Kab. Garut",0
+Jawa,"Jawa Barat","Kab. Indramayu",0
+Jawa,"Jawa Barat","Kab. Karawang",0
+Jawa,"Jawa Barat","Kab. Kuningan",0
+Jawa,"Jawa Barat","Kab. Majalengka",0
+Jawa,"Jawa Barat","Kab. Pangandaran",0
+Jawa,"Jawa Barat","Kab. Purwakarta",0
+Jawa,"Jawa Barat","Kab. Subang",0
+Jawa,"Jawa Barat","Kab. Sukabumi",0
+Jawa,"Jawa Barat","Kab. Sumedang",0
+Jawa,"Jawa Barat","Kab. Tasikmalaya",0
+Jawa,Banten,"Kota Serang",1
+Jawa,Banten,"Kota Cilegon",0
+Jawa,Banten,"Kota Tangerang",0
+Jawa,Banten,"Kota Tangerang Selatan",0
+Jawa,Banten,"Kab. Lebak",0
+Jawa,Banten,"Kab. Pandeglang",0
+Jawa,Banten,"Kab. Serang",0
+Jawa,Banten,"Kab. Tangerang",0
+Jawa,"Jawa Tengah","Kota Semarang",1
+Jawa,"Jawa Tengah","Kota Magelang",0
+Jawa,"Jawa Tengah","Kota Pekalongan",0
+Jawa,"Jawa Tengah","Kota Salatiga",0
+Jawa,"Jawa Tengah","Kota Surakarta",0
+Jawa,"Jawa Tengah","Kota Tegal",0
+Jawa,"Jawa Tengah","Kab. Banjarnegara",0
+Jawa,"Jawa Tengah","Kab. Banyumas",0
+Jawa,"Jawa Tengah","Kab. Batang",0
+Jawa,"Jawa Tengah","Kab. Blora",0
+Jawa,"Jawa Tengah","Kab. Boyolali",0
+Jawa,"Jawa Tengah","Kab. Brebes",0
+Jawa,"Jawa Tengah","Kab. Cilacap",0
+Jawa,"Jawa Tengah","Kab. Demak",0
+Jawa,"Jawa Tengah","Kab. Grobogan",0
+Jawa,"Jawa Tengah","Kab. Jepara",0
+Jawa,"Jawa Tengah","Kab. Karanganyar",0
+Jawa,"Jawa Tengah","Kab. Kebumen",0
+Jawa,"Jawa Tengah","Kab. Kendal",0
+Jawa,"Jawa Tengah","Kab. Klaten",0
+Jawa,"Jawa Tengah","Kab. Kudus",0
+Jawa,"Jawa Tengah","Kab. Magelang",0
+Jawa,"Jawa Tengah","Kab. Pati",0
+Jawa,"Jawa Tengah","Kab. Pekalongan",0
+Jawa,"Jawa Tengah","Kab. Pemalang",0
+Jawa,"Jawa Tengah","Kab. Purbalingga",0
+Jawa,"Jawa Tengah","Kab. Purworejo",0
+Jawa,"Jawa Tengah","Kab. Rembang",0
+Jawa,"Jawa Tengah","Kab. Semarang",0
+Jawa,"Jawa Tengah","Kab. Sragen",0
+Jawa,"Jawa Tengah","Kab. Sukoharjo",0
+Jawa,"Jawa Tengah","Kab. Tegal",0
+Jawa,"Jawa Tengah","Kab. Temanggung",0
+Jawa,"Jawa Tengah","Kab. Wonogiri",0
+Jawa,"Jawa Tengah","Kab. Wonosobo",0
+Jawa,"DI Yogyakarta","Kota Yogyakarta",1
+Jawa,"DI Yogyakarta","Kab. Bantul",0
+Jawa,"DI Yogyakarta","Kab. Gunungkidul",0
+Jawa,"DI Yogyakarta","Kab. Kulon Progo",0
+Jawa,"DI Yogyakarta","Kab. Sleman",0
+Jawa,"Jawa Timur","Kota Surabaya",1
+Jawa,"Jawa Timur","Kota Batu",0
+Jawa,"Jawa Timur","Kota Blitar",0
+Jawa,"Jawa Timur","Kota Kediri",0
+Jawa,"Jawa Timur","Kota Madiun",0
+Jawa,"Jawa Timur","Kota Malang",0
+Jawa,"Jawa Timur","Kota Mojokerto",0
+Jawa,"Jawa Timur","Kota Pasuruan",0
+Jawa,"Jawa Timur","Kota Probolinggo",0
+Jawa,"Jawa Timur","Kab. Bangkalan",0
+Jawa,"Jawa Timur","Kab. Banyuwangi",0
+Jawa,"Jawa Timur","Kab. Bojonegoro",0
+Jawa,"Jawa Timur","Kab. Bondowoso",0
+Jawa,"Jawa Timur","Kab. Gresik",0
+Jawa,"Jawa Timur","Kab. Jember",0
+Jawa,"Jawa Timur","Kab. Jombang",0
+Jawa,"Jawa Timur","Kab. Kediri",0
+Jawa,"Jawa Timur","Kab. Lamongan",0
+Jawa,"Jawa Timur","Kab. Lumajang",0
+Jawa,"Jawa Timur","Kab. Madiun",0
+Jawa,"Jawa Timur","Kab. Magetan",0
+Jawa,"Jawa Timur","Kab. Malang",0
+Jawa,"Jawa Timur","Kab. Mojokerto",0
+Jawa,"Jawa Timur","Kab. Nganjuk",0
+Jawa,"Jawa Timur","Kab. Ngawi",0
+Jawa,"Jawa Timur","Kab. Pacitan",0
+Jawa,"Jawa Timur","Kab. Pamekasan",0
+Jawa,"Jawa Timur","Kab. Pasuruan",0
+Jawa,"Jawa Timur","Kab. Ponorogo",0
+Jawa,"Jawa Timur","Kab. Probolinggo",0
+Jawa,"Jawa Timur","Kab. Sampang",0
+Jawa,"Jawa Timur","Kab. Sidoarjo",0
+Jawa,"Jawa Timur","Kab. Situbondo",0
+Jawa,"Jawa Timur","Kab. Sumenep",0
+Jawa,"Jawa Timur","Kab. Trenggalek",0
+Jawa,"Jawa Timur","Kab. Tuban",0
+Jawa,"Jawa Timur","Kab. Tulungagung",0
+"Bali & Nusa Tenggara",Bali,"Kota Denpasar",1
+"Bali & Nusa Tenggara",Bali,"Kab. Badung",0
+"Bali & Nusa Tenggara",Bali,"Kab. Bangli",0
+"Bali & Nusa Tenggara",Bali,"Kab. Buleleng",0
+"Bali & Nusa Tenggara",Bali,"Kab. Gianyar",0
+"Bali & Nusa Tenggara",Bali,"Kab. Jembrana",0
+"Bali & Nusa Tenggara",Bali,"Kab. Karangasem",0
+"Bali & Nusa Tenggara",Bali,"Kab. Klungkung",0
+"Bali & Nusa Tenggara",Bali,"Kab. Tabanan",0
+"Bali & Nusa Tenggara","Nusa Tenggara Barat","Kota Mataram",1
+"Bali & Nusa Tenggara","Nusa Tenggara Barat","Kota Bima",0
+"Bali & Nusa Tenggara","Nusa Tenggara Barat","Kab. Bima",0
+"Bali & Nusa Tenggara","Nusa Tenggara Barat","Kab. Dompu",0
+"Bali & Nusa Tenggara","Nusa Tenggara Barat","Kab. Lombok Barat",0
+"Bali & Nusa Tenggara","Nusa Tenggara Barat","Kab. Lombok Tengah",0
+"Bali & Nusa Tenggara","Nusa Tenggara Barat","Kab. Lombok Timur",0
+"Bali & Nusa Tenggara","Nusa Tenggara Barat","Kab. Lombok Utara",0
+"Bali & Nusa Tenggara","Nusa Tenggara Barat","Kab. Sumbawa",0
+"Bali & Nusa Tenggara","Nusa Tenggara Barat","Kab. Sumbawa Barat",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kota Kupang",1
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Alor",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Belu",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Ende",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Flores Timur",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Kupang",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Lembata",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Malaka",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Manggarai",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Manggarai Barat",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Manggarai Timur",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Nagekeo",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Ngada",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Rote Ndao",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Sabu Raijua",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Sikka",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Sumba Barat",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Sumba Barat Daya",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Sumba Tengah",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Sumba Timur",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Timor Tengah Selatan",0
+"Bali & Nusa Tenggara","Nusa Tenggara Timur","Kab. Timor Tengah Utara",0
+Kalimantan,"Kalimantan Barat","Kota Pontianak",1
+Kalimantan,"Kalimantan Barat","Kota Singkawang",0
+Kalimantan,"Kalimantan Barat","Kab. Bengkayang",0
+Kalimantan,"Kalimantan Barat","Kab. Kapuas Hulu",0
+Kalimantan,"Kalimantan Barat","Kab. Kayong Utara",0
+Kalimantan,"Kalimantan Barat","Kab. Ketapang",0
+Kalimantan,"Kalimantan Barat","Kab. Kubu Raya",0
+Kalimantan,"Kalimantan Barat","Kab. Landak",0
+Kalimantan,"Kalimantan Barat","Kab. Melawi",0
+Kalimantan,"Kalimantan Barat","Kab. Mempawah",0
+Kalimantan,"Kalimantan Barat","Kab. Sambas",0
+Kalimantan,"Kalimantan Barat","Kab. Sanggau",0
+Kalimantan,"Kalimantan Barat","Kab. Sekadau",0
+Kalimantan,"Kalimantan Barat","Kab. Sintang",0
+Kalimantan,"Kalimantan Tengah","Kota Palangka Raya",1
+Kalimantan,"Kalimantan Tengah","Kab. Barito Selatan",0
+Kalimantan,"Kalimantan Tengah","Kab. Barito Timur",0
+Kalimantan,"Kalimantan Tengah","Kab. Barito Utara",0
+Kalimantan,"Kalimantan Tengah","Kab. Gunung Mas",0
+Kalimantan,"Kalimantan Tengah","Kab. Kapuas",0
+Kalimantan,"Kalimantan Tengah","Kab. Katingan",0
+Kalimantan,"Kalimantan Tengah","Kab. Kotawaringin Barat",0
+Kalimantan,"Kalimantan Tengah","Kab. Kotawaringin Timur",0
+Kalimantan,"Kalimantan Tengah","Kab. Lamandau",0
+Kalimantan,"Kalimantan Tengah","Kab. Murung Raya",0
+Kalimantan,"Kalimantan Tengah","Kab. Pulang Pisau",0
+Kalimantan,"Kalimantan Tengah","Kab. Seruyan",0
+Kalimantan,"Kalimantan Tengah","Kab. Sukamara",0
+Kalimantan,"Kalimantan Selatan","Kota Banjarmasin",0
+Kalimantan,"Kalimantan Selatan","Kota Banjarbaru",1
+Kalimantan,"Kalimantan Selatan","Kab. Balangan",0
+Kalimantan,"Kalimantan Selatan","Kab. Banjar",0
+Kalimantan,"Kalimantan Selatan","Kab. Barito Kuala",0
+Kalimantan,"Kalimantan Selatan","Kab. Hulu Sungai Selatan",0
+Kalimantan,"Kalimantan Selatan","Kab. Hulu Sungai Tengah",0
+Kalimantan,"Kalimantan Selatan","Kab. Hulu Sungai Utara",0
+Kalimantan,"Kalimantan Selatan","Kab. Kotabaru",0
+Kalimantan,"Kalimantan Selatan","Kab. Tabalong",0
+Kalimantan,"Kalimantan Selatan","Kab. Tanah Bumbu",0
+Kalimantan,"Kalimantan Selatan","Kab. Tanah Laut",0
+Kalimantan,"Kalimantan Selatan","Kab. Tapin",0
+Kalimantan,"Kalimantan Timur","Kota Samarinda",1
+Kalimantan,"Kalimantan Timur","Kota Balikpapan",0
+Kalimantan,"Kalimantan Timur","Kota Bontang",0
+Kalimantan,"Kalimantan Timur","Kab. Berau",0
+Kalimantan,"Kalimantan Timur","Kab. Kutai Barat",0
+Kalimantan,"Kalimantan Timur","Kab. Kutai Kartanegara",0
+Kalimantan,"Kalimantan Timur","Kab. Kutai Timur",0
+Kalimantan,"Kalimantan Timur","Kab. Mahakam Ulu",0
+Kalimantan,"Kalimantan Timur","Kab. Paser",0
+Kalimantan,"Kalimantan Timur","Kab. Penajam Paser Utara",0
+Kalimantan,"Kalimantan Utara","Kota Tarakan",0
+Kalimantan,"Kalimantan Utara","Kab. Bulungan",1
+Kalimantan,"Kalimantan Utara","Kab. Malinau",0
+Kalimantan,"Kalimantan Utara","Kab. Nunukan",0
+Kalimantan,"Kalimantan Utara","Kab. Tana Tidung",0
+Sulawesi,"Sulawesi Utara","Kota Manado",1
+Sulawesi,"Sulawesi Utara","Kota Bitung",0
+Sulawesi,"Sulawesi Utara","Kota Kotamobagu",0
+Sulawesi,"Sulawesi Utara","Kota Tomohon",0
+Sulawesi,"Sulawesi Utara","Kab. Bolaang Mongondow",0
+Sulawesi,"Sulawesi Utara","Kab. Bolaang Mongondow Selatan",0
+Sulawesi,"Sulawesi Utara","Kab. Bolaang Mongondow Timur",0
+Sulawesi,"Sulawesi Utara","Kab. Bolaang Mongondow Utara",0
+Sulawesi,"Sulawesi Utara","Kab. Kepulauan Sangihe",0
+Sulawesi,"Sulawesi Utara","Kab. Kepulauan Siau Tagulandang Biaro",0
+Sulawesi,"Sulawesi Utara","Kab. Kepulauan Talaud",0
+Sulawesi,"Sulawesi Utara","Kab. Minahasa",0
+Sulawesi,"Sulawesi Utara","Kab. Minahasa Selatan",0
+Sulawesi,"Sulawesi Utara","Kab. Minahasa Tenggara",0
+Sulawesi,"Sulawesi Utara","Kab. Minahasa Utara",0
+Sulawesi,Gorontalo,"Kota Gorontalo",1
+Sulawesi,Gorontalo,"Kab. Boalemo",0
+Sulawesi,Gorontalo,"Kab. Bone Bolango",0
+Sulawesi,Gorontalo,"Kab. Gorontalo",0
+Sulawesi,Gorontalo,"Kab. Gorontalo Utara",0
+Sulawesi,Gorontalo,"Kab. Pohuwato",0
+Sulawesi,"Sulawesi Tengah","Kota Palu",1
+Sulawesi,"Sulawesi Tengah","Kab. Banggai",0
+Sulawesi,"Sulawesi Tengah","Kab. Banggai Kepulauan",0
+Sulawesi,"Sulawesi Tengah","Kab. Banggai Laut",0
+Sulawesi,"Sulawesi Tengah","Kab. Buol",0
+Sulawesi,"Sulawesi Tengah","Kab. Donggala",0
+Sulawesi,"Sulawesi Tengah","Kab. Morowali",0
+Sulawesi,"Sulawesi Tengah","Kab. Morowali Utara",0
+Sulawesi,"Sulawesi Tengah","Kab. Parigi Moutong",0
+Sulawesi,"Sulawesi Tengah","Kab. Poso",0
+Sulawesi,"Sulawesi Tengah","Kab. Sigi",0
+Sulawesi,"Sulawesi Tengah","Kab. Tojo Una-Una",0
+Sulawesi,"Sulawesi Tengah","Kab. Toli-Toli",0
+Sulawesi,"Sulawesi Barat","Kab. Majene",0
+Sulawesi,"Sulawesi Barat","Kab. Mamasa",0
+Sulawesi,"Sulawesi Barat","Kab. Mamuju",1
+Sulawesi,"Sulawesi Barat","Kab. Mamuju Tengah",0
+Sulawesi,"Sulawesi Barat","Kab. Pasangkayu",0
+Sulawesi,"Sulawesi Barat","Kab. Polewali Mandar",0
+Sulawesi,"Sulawesi Selatan","Kota Makassar",1
+Sulawesi,"Sulawesi Selatan","Kota Palopo",0
+Sulawesi,"Sulawesi Selatan","Kota Parepare",0
+Sulawesi,"Sulawesi Selatan","Kab. Bantaeng",0
+Sulawesi,"Sulawesi Selatan","Kab. Barru",0
+Sulawesi,"Sulawesi Selatan","Kab. Bone",0
+Sulawesi,"Sulawesi Selatan","Kab. Bulukumba",0
+Sulawesi,"Sulawesi Selatan","Kab. Enrekang",0
+Sulawesi,"Sulawesi Selatan","Kab. Gowa",0
+Sulawesi,"Sulawesi Selatan","Kab. Jeneponto",0
+Sulawesi,"Sulawesi Selatan","Kab. Kepulauan Selayar",0
+Sulawesi,"Sulawesi Selatan","Kab. Luwu",0
+Sulawesi,"Sulawesi Selatan","Kab. Luwu Timur",0
+Sulawesi,"Sulawesi Selatan","Kab. Luwu Utara",0
+Sulawesi,"Sulawesi Selatan","Kab. Maros",0
+Sulawesi,"Sulawesi Selatan","Kab. Pangkajene dan Kepulauan",0
+Sulawesi,"Sulawesi Selatan","Kab. Pinrang",0
+Sulawesi,"Sulawesi Selatan","Kab. Sidenreng Rappang",0
+Sulawesi,"Sulawesi Selatan","Kab. Sinjai",0
+Sulawesi,"Sulawesi Selatan","Kab. Soppeng",0
+Sulawesi,"Sulawesi Selatan","Kab. Takalar",0
+Sulawesi,"Sulawesi Selatan","Kab. Tana Toraja",0
+Sulawesi,"Sulawesi Selatan","Kab. Toraja Utara",0
+Sulawesi,"Sulawesi Selatan","Kab. Wajo",0
+Sulawesi,"Sulawesi Tenggara","Kota Kendari",1
+Sulawesi,"Sulawesi Tenggara","Kota Baubau",0
+Sulawesi,"Sulawesi Tenggara","Kab. Bombana",0
+Sulawesi,"Sulawesi Tenggara","Kab. Buton",0
+Sulawesi,"Sulawesi Tenggara","Kab. Buton Selatan",0
+Sulawesi,"Sulawesi Tenggara","Kab. Buton Tengah",0
+Sulawesi,"Sulawesi Tenggara","Kab. Buton Utara",0
+Sulawesi,"Sulawesi Tenggara","Kab. Kolaka",0
+Sulawesi,"Sulawesi Tenggara","Kab. Kolaka Timur",0
+Sulawesi,"Sulawesi Tenggara","Kab. Kolaka Utara",0
+Sulawesi,"Sulawesi Tenggara","Kab. Konawe",0
+Sulawesi,"Sulawesi Tenggara","Kab. Konawe Kepulauan",0
+Sulawesi,"Sulawesi Tenggara","Kab. Konawe Selatan",0
+Sulawesi,"Sulawesi Tenggara","Kab. Konawe Utara",0
+Sulawesi,"Sulawesi Tenggara","Kab. Muna",0
+Sulawesi,"Sulawesi Tenggara","Kab. Muna Barat",0
+Sulawesi,"Sulawesi Tenggara","Kab. Wakatobi",0
+Maluku,Maluku,"Kota Ambon",1
+Maluku,Maluku,"Kota Tual",0
+Maluku,Maluku,"Kab. Buru",0
+Maluku,Maluku,"Kab. Buru Selatan",0
+Maluku,Maluku,"Kab. Kepulauan Aru",0
+Maluku,Maluku,"Kab. Kepulauan Tanimbar",0
+Maluku,Maluku,"Kab. Maluku Barat Daya",0
+Maluku,Maluku,"Kab. Maluku Tengah",0
+Maluku,Maluku,"Kab. Maluku Tenggara",0
+Maluku,Maluku,"Kab. Seram Bagian Barat",0
+Maluku,Maluku,"Kab. Seram Bagian Timur",0
+Maluku,"Maluku Utara","Kota Ternate",0
+Maluku,"Maluku Utara","Kota Tidore Kepulauan",1
+Maluku,"Maluku Utara","Kab. Halmahera Barat",0
+Maluku,"Maluku Utara","Kab. Halmahera Selatan",0
+Maluku,"Maluku Utara","Kab. Halmahera Tengah",0
+Maluku,"Maluku Utara","Kab. Halmahera Timur",0
+Maluku,"Maluku Utara","Kab. Halmahera Utara",0
+Maluku,"Maluku Utara","Kab. Kepulauan Sula",0
+Maluku,"Maluku Utara","Kab. Pulau Morotai",0
+Maluku,"Maluku Utara","Kab. Pulau Taliabu",0
+Papua,Papua,"Kota Jayapura",1
+Papua,Papua,"Kab. Biak Numfor",0
+Papua,Papua,"Kab. Jayapura",0
+Papua,Papua,"Kab. Keerom",0
+Papua,Papua,"Kab. Kepulauan Yapen",0
+Papua,Papua,"Kab. Mamberamo Raya",0
+Papua,Papua,"Kab. Sarmi",0
+Papua,Papua,"Kab. Supiori",0
+Papua,Papua,"Kab. Waropen",0
+Papua,"Papua Barat","Kab. Manokwari",1
+Papua,"Papua Barat","Kab. Fakfak",0
+Papua,"Papua Barat","Kab. Kaimana",0
+Papua,"Papua Barat","Kab. Manokwari Selatan",0
+Papua,"Papua Barat","Kab. Pegunungan Arfak",0
+Papua,"Papua Barat","Kab. Teluk Bintuni",0
+Papua,"Papua Barat","Kab. Teluk Wondama",0
+Papua,"Papua Selatan","Kab. Merauke",1
+Papua,"Papua Selatan","Kab. Asmat",0
+Papua,"Papua Selatan","Kab. Boven Digoel",0
+Papua,"Papua Selatan","Kab. Mappi",0
+Papua,"Papua Tengah","Kab. Nabire",1
+Papua,"Papua Tengah","Kab. Deiyai",0
+Papua,"Papua Tengah","Kab. Dogiyai",0
+Papua,"Papua Tengah","Kab. Intan Jaya",0
+Papua,"Papua Tengah","Kab. Mimika",0
+Papua,"Papua Tengah","Kab. Paniai",0
+Papua,"Papua Tengah","Kab. Puncak",0
+Papua,"Papua Tengah","Kab. Puncak Jaya",0
+Papua,"Papua Pegunungan","Kab. Jayawijaya",1
+Papua,"Papua Pegunungan","Kab. Lanny Jaya",0
+Papua,"Papua Pegunungan","Kab. Mamberamo Tengah",0
+Papua,"Papua Pegunungan","Kab. Nduga",0
+Papua,"Papua Pegunungan","Kab. Pegunungan Bintang",0
+Papua,"Papua Pegunungan","Kab. Tolikara",0
+Papua,"Papua Pegunungan","Kab. Yahukimo",0
+Papua,"Papua Pegunungan","Kab. Yalimo",0
+Papua,"Papua Barat Daya","Kota Sorong",1
+Papua,"Papua Barat Daya","Kab. Maybrat",0
+Papua,"Papua Barat Daya","Kab. Raja Ampat",0
+Papua,"Papua Barat Daya","Kab. Sorong",0
+Papua,"Papua Barat Daya","Kab. Sorong Selatan",0
+Papua,"Papua Barat Daya","Kab. Tambrauw",0

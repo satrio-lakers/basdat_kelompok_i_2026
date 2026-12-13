@@ -1,0 +1,54 @@
+-- Query MDX untuk schema zakat_dw.mondrian.xml.
+-- Jalankan satu per satu di Schema Workbench: File > New > MDX Query, pilih schema, tempel query, klik Execute.
+-- Setiap query punya padanan SQL di olap-mondrian/README.md dan docs/DW_PANDUAN.md bagian 6.
+
+-- Q1 Slice: beras fitrah per tahun (irisan Jenis Zakat = fitrah)
+SELECT {[Measures].[Beras (kg)], [Measures].[Jumlah Transaksi]} ON COLUMNS,
+       [Waktu].[Tahun].Members ON ROWS
+FROM [Penyaluran]
+WHERE [Jenis Zakat].[Zakat fitrah]
+
+-- Q2 Dice: zakat maal di Pulau Jawa tahun 2025 per provinsi (potongan tiga dimensi)
+SELECT {[Measures].[Nilai Zakat (Rp)]} ON COLUMNS,
+       ORDER([Lokasi Panti].[Jawa].Children, [Measures].[Nilai Zakat (Rp)], BDESC) ON ROWS
+FROM [Penyaluran]
+WHERE ([Jenis Zakat].[Zakat maal], [Waktu].[2025])
+
+-- Q3 Roll up: maal dari kuartal naik ke tahun lalu ke total semua waktu
+SELECT {[Measures].[Nilai Zakat (Rp)]} ON COLUMNS,
+       {[Waktu].[Semua Waktu], [Waktu].[Tahun].Members, DESCENDANTS([Waktu].[2026], [Waktu].[Kuartal])} ON ROWS
+FROM [Penyaluran]
+WHERE [Jenis Zakat].[Zakat maal]
+
+-- Q4 Drill down: dari provinsi Jawa Timur turun ke kab/kota (5 teratas menurut jumlah transaksi)
+SELECT {[Measures].[Jumlah Transaksi], [Measures].[Beras (kg)], [Measures].[Transaksi Tersalur]} ON COLUMNS,
+       HEAD(ORDER([Lokasi Panti].[Jawa].[Jawa Timur].Children, [Measures].[Jumlah Transaksi], BDESC), 5) ON ROWS
+FROM [Penyaluran]
+
+-- Q5 Pivot: beras fitrah per pulau (baris) x tahun (kolom)
+SELECT [Waktu].[Tahun].Members ON COLUMNS,
+       [Lokasi Panti].[Pulau].Members ON ROWS
+FROM [Penyaluran]
+WHERE [Measures].[Beras (kg)]
+
+-- Q6 Pemerataan: rata-rata indeks maal 2026 per pulau, terendah dulu
+SELECT {[Measures].[Rata-rata Indeks], [Measures].[Uang Diterima (Rp)], [Measures].[Jumlah Kab Kota]} ON COLUMNS,
+       ORDER([Lokasi].[Pulau].Members, [Measures].[Rata-rata Indeks], BASC) ON ROWS
+FROM [Pemerataan]
+WHERE ([Jenis Zakat].[Zakat maal], [Waktu].[2026])
+
+-- Q7 Aliran: zakat lintas provinsi per pulau asal muzakki (role-playing Lokasi Muzakki)
+SELECT {[Measures].[Jumlah Transaksi], [Measures].[Nilai Zakat (Rp)]} ON COLUMNS,
+       [Lokasi Muzakki].[Pulau].Members ON ROWS
+FROM [Aliran Zakat]
+WHERE [Lintas Provinsi].[Lintas provinsi]
+
+-- Q8 Pembayaran: tingkat keberhasilan dan lama bayar per kanal
+SELECT {[Measures].[Jumlah Pesanan], [Measures].[Pesanan Berhasil], [Measures].[Tingkat Berhasil], [Measures].[Rata-rata Menit Sampai Bayar]} ON COLUMNS,
+       [Metode Pembayaran].[Kanal].Members ON ROWS
+FROM [Pembayaran]
+
+-- Q9 Ramadan dibanding di luar Ramadan
+SELECT {[Measures].[Jumlah Transaksi], [Measures].[Beras (kg)]} ON COLUMNS,
+       [Periode Ramadan].[Periode].Members ON ROWS
+FROM [Penyaluran]

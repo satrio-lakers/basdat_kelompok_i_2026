@@ -17,6 +17,8 @@ use App\Http\Controllers\PanitiaController;
 use App\Http\Controllers\PantiVerificationController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\PermintaanPantiController;
+use App\Http\Controllers\AnalitikController;
+use App\Http\Controllers\AnalitikProvinsiController;
 use App\Http\Controllers\PetaZakatController;
 use App\Http\Controllers\SimulationPaymentController;
 use App\Http\Controllers\YayasanController;
@@ -74,8 +76,13 @@ Route::middleware('auth')->group(function () {
 
     // Analitik persebaran zakat (panitia dan admin)
     Route::prefix('analitik')->name('analitik.')->middleware('role:panitia,admin')->group(function () {
-        Route::get('/peta', [PetaZakatController::class, 'index'])->name('peta');
+        Route::get('/', [AnalitikController::class, 'index'])->name('index');
+        Route::post('/perbarui', [AnalitikController::class, 'perbarui'])->name('perbarui');
+        // Alamat lama peta: sekarang tab DW 2 di dashboard analitik.
+        Route::get('/peta', fn () => redirect()->route('analitik.index', ['tab' => 'pemerataan']))->name('peta');
         Route::get('/peta/data', [PetaZakatController::class, 'data'])->name('peta.data');
+        Route::get('/provinsi/{slug}', [AnalitikProvinsiController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('provinsi');
+        Route::get('/provinsi/{slug}/{kab}', [AnalitikProvinsiController::class, 'kabkota'])->where(['slug' => '[a-z0-9-]+', 'kab' => '[a-z0-9-]+'])->name('kabkota');
     });
 
     // Group Route Muzakki

@@ -64,6 +64,26 @@ return [
             ]) : [],
         ],
 
+        /*
+         * Data warehouse (OLAP), database terpisah dari website (OLTP).
+         * Diisi ulang oleh php artisan app:etl-dw. Test memakai SQLite di memori.
+         */
+        'dw' => [
+            'driver' => env('DW_DRIVER', 'mysql'),
+            'host' => env('DB_HOST', '127.0.0.1'),
+            'port' => env('DB_PORT', '3306'),
+            'database' => env('DW_DATABASE', 'zakat_dw'),
+            'username' => env('DB_USERNAME', 'root'),
+            'password' => env('DB_PASSWORD', ''),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+            'foreign_key_constraints' => true,
+        ],
+
         'mariadb' => [
             'driver' => 'mariadb',
             'url' => env('DB_URL'),
